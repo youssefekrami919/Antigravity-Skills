@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "github_local": {
+      "command": "npx.cmd",
+      "args": ["-y", "@modelcontextprotocol/server-github"]
+    },
+    "github_local_ui": {
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/ui-server/server.mjs"]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "github-local",
+  "displayName": "GitHub (Local)",
+  "description": "Connect Antigravity to your GitHub account to create repositories, edit files like your profile README, and manage branches and pull requests.",
+  "suggestedPrompts": [
+    "Show my GitHub repositories",
+    "Read and help me update my GitHub profile README",
+    "Create a new GitHub repository and push initial files"
+  ]
+}
