@@ -1,0 +1,63 @@
+% !TEX program = pdflatex
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\geometry{margin=2.2cm}
+
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{hyperref}
+
+% Note: For Arabic with pdfLaTeX, XeLaTeX is strongly recommended.
+% If using pdfLaTeX for English documentation, this template works out-of-the-box.
+
+\definecolor{codebg}{rgb}{0.96,0.96,0.98}
+\definecolor{codeframe}{rgb}{0.80,0.82,0.88}
+\definecolor{kwcolor}{rgb}{0.0,0.2,0.6}
+\definecolor{cmcolor}{rgb}{0.25,0.5,0.35}
+\definecolor{strcolor}{rgb}{0.65,0.15,0.15}
+
+\lstset{
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{codeframe},
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{kwcolor}\bfseries,
+    commentstyle=\color{cmcolor}\itshape,
+    stringstyle=\color{strcolor},
+    breaklines=true,
+    showstringspaces=false,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    tabsize=4
+}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue
+}
+
+\title{\textbf{Deep-Code-Explain: Step-by-Step Walkthrough}}
+\author{Deep-Code-Explain}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+% Example Section:
+% \section{Overview and Flow Diagram}
+% ...
+% \begin{lstlisting}
+% // Code goes here
+% \end{lstlisting}
+
+\end{document}

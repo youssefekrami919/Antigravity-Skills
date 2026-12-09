@@ -1,0 +1,11 @@
+{
+  "name": "wpf-desktop",
+  "displayName": "WPF Desktop Kit",
+  "version": "1.0.0",
+  "description": "Modern .NET WPF desktop development skills: MVVM architecture with DI, XAML UI craft with desktop UX principles, and Windows 11 Fluent Design.",
+  "suggestedPrompts": [
+    "Scaffold a modern .NET 8/9 WPF app with CommunityToolkit.Mvvm and Generic Host DI",
+    "Design or restyle a WPF XAML screen with clean typography, tokens, and 5 control states",
+    "Build a Windows 11 Fluent WPF window with Mica backdrop and NavigationView"
+  ]
+}

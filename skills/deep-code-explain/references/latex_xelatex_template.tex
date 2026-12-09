@@ -1,0 +1,74 @@
+% !TEX program = xelatex
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{geometry}
+\geometry{margin=2.2cm}
+
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{hyperref}
+
+% --- Language & RTL Support (XeLaTeX) ---
+\usepackage{polyglossia}
+\setmainlanguage{arabic}      % Change to english if output is English
+\setotherlanguage{english}
+
+% Set fonts available on Windows (adjust if needed, e.g., Amiri, Arial, Tahoma)
+\newfontfamily\arabicfont[Script=Arabic]{Arial}
+\newfontfamily\englishfont{Consolas}
+\setmonofont{Consolas}
+
+% --- Code Listings Style (Always LTR) ---
+\definecolor{codebg}{rgb}{0.96,0.96,0.98}
+\definecolor{codeframe}{rgb}{0.80,0.82,0.88}
+\definecolor{kwcolor}{rgb}{0.0,0.2,0.6}
+\definecolor{cmcolor}{rgb}{0.25,0.5,0.35}
+\definecolor{strcolor}{rgb}{0.65,0.15,0.15}
+
+\lstset{
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{codeframe},
+    basicstyle=\ttfamily\small\englishfont,
+    keywordstyle=\color{kwcolor}\bfseries,
+    commentstyle=\color{cmcolor}\itshape,
+    stringstyle=\color{strcolor},
+    breaklines=true,
+    showstringspaces=false,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    tabsize=4
+}
+
+% Helper macro for inline English technical terms inside Arabic prose
+\newcommand{\en}[1]{\textenglish{\texttt{#1}}}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue
+}
+
+\title{\textbf{شرح الكود خطوة بخطوة (Deep-Code-Explain)}}
+\author{Deep-Code-Explain}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+% Example Section:
+% \section{نظرة عامة وخريطة التدفق (\en{Overview})}
+% ...
+% \begin{english}
+% \begin{lstlisting}[language=C]
+% // Code goes here (automatically LTR)
+% \end{lstlisting}
+% \end{english}
+
+\end{document}
