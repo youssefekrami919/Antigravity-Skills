@@ -8,6 +8,7 @@ Personal collection of Antigravity standalone skills and plugins.
 Antigravity-Skills/
 ├── skills/
 │   ├── create-mcp-plugin/
+│   ├── create-report/
 │   └── deep-code-explain/
 └── plugins/
     ├── demolab/
@@ -18,6 +19,7 @@ Antigravity-Skills/
 ## Standalone Skills (`skills/`)
 
 - **`create-mcp-plugin`** — Interactive guide to scaffold and verify a local Antigravity plugin for a new MCP server.
+- **`create-report`** — Creates bespoke, evidence-grounded professional LaTeX (`.tex`) technical and engineering reports in English (`pdfLaTeX`) or Arabic (`XeLaTeX`), featuring an interactive Implementation Plan TOC review, selective Tier 1/Tier 2 visuals (`TikZ`, `Matplotlib`, `Figma`, `Canva`), and automated validation via `check_latex.py` (see [`skills/create-report/README.md`](./skills/create-report/README.md) for MiKTeX/package setup).
 - **`deep-code-explain`** — Sequential, line-by-line code walkthrough skill supporting Arabic (RTL) and English, in chat or LaTeX (`.tex`) output via `XeLaTeX` / `pdfLaTeX` templates in `references/`.
 
 ## Plugins (`plugins/`)

@@ -1,0 +1,169 @@
+% !TEX program = xelatex
+% Reference Preamble: Professional Arabic (RTL) Technical & Engineering Report
+% Verified with XeLaTeX + polyglossia + Windows fonts (Arial / Consolas)
+
+\documentclass[11pt,a4paper]{report} % Switch to {article} for short <15-page docs without \part
+
+% --- Page Geometry & Spacing ---
+\usepackage[margin=0.9in]{geometry}
+\setlength{\parskip}{0.6em}
+\setlength{\parindent}{0pt}
+
+% --- Math, Graphics & Tables ---
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+
+% --- Listings, Callout Boxes & Headers ---
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do-\do_\do.\do=\do?\do&}
+\usepackage{hyperref}
+
+% --- Language & RTL Support (MUST load polyglossia after hyperref/listings setup) ---
+\usepackage{polyglossia}
+\setmainlanguage{arabic}
+\setotherlanguage{english}
+
+% Verified Windows Arabic + Monospace fonts
+\newfontfamily\arabicfont[Script=Arabic]{Arial}
+\newfontfamily\englishfont{Segoe UI}
+\setmonofont{Consolas}
+
+% --- Corporate Palette ---
+\definecolor{navyblue}{RGB}{15, 52, 96}
+\definecolor{accentblue}{RGB}{37, 99, 235}
+\definecolor{softbluebg}{RGB}{239, 246, 255}
+\definecolor{decisiongreen}{RGB}{22, 128, 61}
+\definecolor{softgreenbg}{RGB}{240, 253, 244}
+\definecolor{riskamber}{RGB}{180, 83, 9}
+\definecolor{softriskbg}{RGB}{255, 251, 235}
+\definecolor{badgered}{RGB}{185, 28, 28}
+\definecolor{highlightgray}{gray}{0.93}
+\definecolor{codebg}{rgb}{0.97,0.97,0.98}
+\definecolor{codeframe}{rgb}{0.82,0.85,0.90}
+
+% --- Section Numbering & Labels ---
+\renewcommand{\bibname}{References}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}
+\renewcommand{\thefigure}{\arabic{figure}}
+\renewcommand{\thetable}{\arabic{table}}
+
+% --- Headers & Footers ---
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\small\color{gray} <PROJECT_SHORT_TITLE>}
+\lhead{\small\color{gray} \en{<DOCUMENT_TYPE_SHORT>}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% --- Hyperlinks & PDF Metadata (No personal names / no dates unless requested) ---
+\hypersetup{
+    colorlinks=true,
+    linkcolor=navyblue,
+    citecolor=decisiongreen,
+    urlcolor=accentblue,
+    pdftitle={<REPORT_TITLE>},
+    pdfsubject={<DOCUMENT_TYPE>}
+}
+
+% --- Inline BiDi Protection Helpers (CRITICAL for mixed Arabic + English) ---
+% Use \en{...} for English phrases/intervals/arrows; \code{...} for inline code identifiers
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\code}[1]{\textenglish{\texttt{#1}}}
+
+% --- Smart Table Width Helper (shrinks ONLY if wider than \linewidth) ---
+\newsavebox{\fitbox}
+\newcommand{\fitwidth}[1]{%
+    \sbox{\fitbox}{#1}%
+    \ifdim\wd\fitbox>\linewidth
+        \resizebox{\linewidth}{!}{\usebox{\fitbox}}%
+    \else
+        \usebox{\fitbox}%
+    \fi
+}
+
+% --- Semantic Callout Boxes ---
+\newtcolorbox{tldrbox}[1][الملخص التنفيذي]{
+    colback=softbluebg,
+    colframe=accentblue,
+    coltitle=white,
+    boxrule=0.6pt,
+    rightrule=3.5pt,
+    arc=2pt,
+    fonttitle=\bfseries,
+    title={#1},
+    top=6pt, bottom=6pt, left=8pt, right=8pt
+}
+
+\newtcolorbox{decisionbox}[1][القرار الهندسي والتوصية]{
+    colback=softgreenbg,
+    colframe=decisiongreen,
+    coltitle=white,
+    boxrule=0.6pt,
+    rightrule=3.5pt,
+    arc=2pt,
+    fonttitle=\bfseries,
+    title={#1},
+    top=6pt, bottom=6pt, left=8pt, right=8pt
+}
+
+\newtcolorbox{riskbox}[1][المخاطر والمقايضات (\en{Trade-offs})]{
+    colback=softriskbg,
+    colframe=riskamber,
+    coltitle=white,
+    boxrule=0.6pt,
+    rightrule=3.5pt,
+    arc=2pt,
+    fonttitle=\bfseries,
+    title={#1},
+    top=6pt, bottom=6pt, left=8pt, right=8pt
+}
+
+% --- Status Badges ---
+\newcommand{\badgegreen}[1]{\colorbox{softgreenbg}{\textcolor{decisiongreen}{\scriptsize\bfseries\en{#1}}}}
+\newcommand{\badgeblue}[1]{\colorbox{softbluebg}{\textcolor{accentblue}{\scriptsize\bfseries\en{#1}}}}
+\newcommand{\badgeamber}[1]{\colorbox{softriskbg}{\textcolor{riskamber}{\scriptsize\bfseries\en{#1}}}}
+\newcommand{\badgered}[1]{\colorbox{red!8}{\textcolor{badgered}{\scriptsize\bfseries\en{#1}}}}
+
+% --- Code Listings (Always wrapped in \begin{english}...\end{english}) ---
+\lstset{
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{codeframe},
+    basicstyle=\ttfamily\small\englishfont,
+    keywordstyle=\color{navyblue}\bfseries,
+    commentstyle=\color{decisiongreen}\itshape,
+    stringstyle=\color{badgered},
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4
+}
+
+% --- Dedicated Centered Cover Page Pattern (Page 1 Only, No names / No dates) ---
+% \begin{document}
+% \thispagestyle{empty}
+% \vspace*{\fill}
+% \begin{center}
+%     {\Huge \bfseries \color{navyblue} <REPORT_TITLE>}\\[0.8em]
+%     {\large \color{black!70} <SUBTITLE_SCOPE>}\\[1.4em]
+%     {\color{accentblue}\rule{0.55\linewidth}{1.6pt}}
+% \end{center}
+% \vspace*{\fill}
+% \clearpage
+%
+% {\small\tableofcontents}
+% \clearpage
